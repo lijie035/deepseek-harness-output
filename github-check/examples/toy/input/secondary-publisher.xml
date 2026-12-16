@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article article-type="research-article">
+  <front>
+    <journal-meta>
+      <journal-title-group><journal-title>Synthetic Demo Journal</journal-title></journal-title-group>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="doi">10.5555/lkg.demo.secondary</article-id>
+      <title-group>
+        <article-title>A Synthetic Replication of Tree-Based Models for Sleep-Stage Classification</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author"><name><surname>Illustration</surname><given-names>C.</given-names></name></contrib>
+      </contrib-group>
+      <permissions><license>CC0-1.0 (synthetic demo text)</license></permissions>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Abstract</title>
+      <p id="Q1">In this fictional replication, we evaluated random forest (RF) and gradient boosting for sleep-stage classification. This fictional replication reports that gradient boosting outperforms random forest on the public sleep cohort. We used an independent public sleep cohort of 120 participants.</p>
+    </sec>
+    <sec>
+      <title>Methods</title>
+      <p id="Q2">We trained random forest and gradient boosting on the public sleep cohort, and we compared the two models. We did not test logistic regression.</p>
+    </sec>
+    <sec>
+      <title>Results</title>
+      <p id="Q3">Random forest reached an accuracy of 0.79 on the public sleep cohort; gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest on this cohort.</p>
+    </sec>
+    <sec>
+      <title>Discussion</title>
+      <p id="Q4">The private cohort of 40 participants in the earlier study is a different sample from our public sleep cohort of 120 participants; the samples and training data are not the same.</p>
+    </sec>
+  </body>
+</article>

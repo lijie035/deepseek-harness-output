@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article article-type="research-article">
+  <front>
+    <journal-meta>
+      <journal-title-group><journal-title>Synthetic Demo Journal</journal-title></journal-title-group>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="doi">10.5555/lkg.demo.primary</article-id>
+      <title-group>
+        <article-title>A Synthetic Benchmark of Random Forest for Sleep-Stage Classification</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author"><name><surname>Example</surname><given-names>A.</given-names></name></contrib>
+        <contrib contrib-type="author"><name><surname>Sample</surname><given-names>B.</given-names></name></contrib>
+      </contrib-group>
+      <permissions><license>CC0-1.0 (synthetic demo text)</license></permissions>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Abstract</title>
+      <p id="P1">In this fictional study, we evaluated random forest (RF) for sleep-stage classification. This fictional study reports that random forest outperforms logistic regression on the held-out set. We used a private cohort of 40 participants and reported accuracy on the held-out set.</p>
+    </sec>
+    <sec>
+      <title>Methods</title>
+      <p id="P2">We trained a random forest classifier on features extracted from electroencephalography (EEG). We compared random forest with logistic regression.</p>
+    </sec>
+    <sec>
+      <title>Results</title>
+      <p id="P3">On the held-out set, random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74).</p>
+    </sec>
+    <sec>
+      <title>Related work</title>
+      <p id="P4">Previous studies have reported that random forest (RF) can improve sleep-stage classification; this is cited background, not our own result.</p>
+    </sec>
+    <sec>
+      <title>Limitations</title>
+      <p id="P5">The private cohort of 40 participants was not shared with other studies.</p>
+    </sec>
+  </body>
+</article>

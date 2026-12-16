@@ -1,0 +1,38 @@
+{
+  "source_id": "S1",
+  "role": "primary",
+  "doi": "10.5555/lkg.demo.primary",
+  "title": "A Synthetic Benchmark of Random Forest for Sleep-Stage Classification",
+  "authors": [
+    "A. Example",
+    "B. Sample"
+  ],
+  "license": "CC0-1.0 (synthetic demo text)",
+  "paragraphs": [
+    {
+      "paragraph_id": "P1",
+      "section": "Abstract",
+      "text": "In this fictional study, we evaluated random forest (RF) for sleep-stage classification. This fictional study reports that random forest outperforms logistic regression on the held-out set. We used a private cohort of 40 participants and reported accuracy on the held-out set."
+    },
+    {
+      "paragraph_id": "P2",
+      "section": "Methods",
+      "text": "We trained a random forest classifier on features extracted from electroencephalography (EEG). We compared random forest with logistic regression."
+    },
+    {
+      "paragraph_id": "P3",
+      "section": "Results",
+      "text": "On the held-out set, random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74)."
+    },
+    {
+      "paragraph_id": "P4",
+      "section": "Related work",
+      "text": "Previous studies have reported that random forest (RF) can improve sleep-stage classification; this is cited background, not our own result."
+    },
+    {
+      "paragraph_id": "P5",
+      "section": "Limitations",
+      "text": "The private cohort of 40 participants was not shared with other studies."
+    }
+  ]
+}

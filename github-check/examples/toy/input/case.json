@@ -1,0 +1,27 @@
+{
+  "case_id": "synthetic-kg-demo",
+  "title": "Synthetic two-paper knowledge-graph demo (fictional)",
+  "instruction": "Read task.md and the two supplied papers. Build an evidence-bound graph, record alignment decisions, and answer the case questions. This is not an official case.",
+  "output_contract": {
+    "fields": [
+      {
+        "name": "main_result",
+        "type": "string",
+        "description": "A concise summary of the graph's main supported result and its scope."
+      },
+      {
+        "name": "evidence_map",
+        "type": "object",
+        "description": "Map each paper to the paragraph IDs used as evidence."
+      },
+      {
+        "name": "query_answers",
+        "type": "array",
+        "description": "The actual executed query answers, with status."
+      }
+    ],
+    "required_files": [
+      "result.json"
+    ]
+  }
+}

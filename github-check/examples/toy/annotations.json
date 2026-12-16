@@ -1,0 +1,563 @@
+{
+  "schema_version": "lkg-analysis/1.0",
+  "case_id": "synthetic-kg-demo",
+  "notes": "SYNTHETIC ILLUSTRATIVE EXAMPLE only. Not an official case and not a precomputed answer. The two papers are fictitious. This file demonstrates evidence-bound extraction, conservative alignment, cited-vs-own attribution, and exclusion of cooccurrence-only relations.",
+  "papers": [
+    {
+      "source_id": "S1",
+      "entities": [
+        {
+          "local_id": "E1",
+          "type": "method",
+          "scope": "concept",
+          "name": "random forest",
+          "aliases": ["RF"],
+          "notes": "Generic method concept; the trained model instance is not claimed to be shared with S2.",
+          "mentions": [
+            {"paragraph_id": "P1", "quote": "we evaluated random forest (RF) for sleep-stage classification", "surface": "random forest"},
+            {"paragraph_id": "P2", "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)", "surface": "random forest"},
+            {"paragraph_id": "P4", "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification", "surface": "random forest"}
+          ]
+        },
+        {
+          "local_id": "E2",
+          "type": "task",
+          "scope": "concept",
+          "name": "sleep-stage classification",
+          "mentions": [
+            {"paragraph_id": "P1", "quote": "we evaluated random forest (RF) for sleep-stage classification", "surface": "sleep-stage classification"},
+            {"paragraph_id": "P4", "quote": "can improve sleep-stage classification", "surface": "sleep-stage classification"}
+          ]
+        },
+        {
+          "local_id": "E3",
+          "type": "metric",
+          "scope": "concept",
+          "name": "accuracy",
+          "notes": "Metric concept only. Values and evaluation conditions stay on paper-local edges.",
+          "mentions": [
+            {"paragraph_id": "P1", "quote": "reported accuracy on the held-out set", "surface": "accuracy"},
+            {"paragraph_id": "P3", "quote": "random forest achieved an accuracy of 0.82", "surface": "accuracy"}
+          ]
+        },
+        {
+          "local_id": "E4",
+          "type": "method",
+          "scope": "concept",
+          "name": "logistic regression",
+          "mentions": [
+            {"paragraph_id": "P2", "quote": "We compared random forest with logistic regression", "surface": "logistic regression"},
+            {"paragraph_id": "P3", "quote": "outperformed logistic regression (accuracy 0.74)", "surface": "logistic regression"}
+          ]
+        },
+        {
+          "local_id": "E5",
+          "type": "dataset",
+          "scope": "instance",
+          "name": "study cohort",
+          "aliases": ["private cohort"],
+          "notes": "A paper-local sample of 40 participants. Not the same cohort as S2/E5.",
+          "mentions": [
+            {"paragraph_id": "P1", "quote": "We used a private cohort of 40 participants", "surface": "private cohort"},
+            {"paragraph_id": "P5", "quote": "The private cohort of 40 participants was not shared with other studies", "surface": "private cohort"}
+          ]
+        },
+        {
+          "local_id": "E6",
+          "type": "conclusion",
+          "scope": "instance",
+          "name": "random forest outperforms logistic regression",
+          "mentions": [
+            {"paragraph_id": "P1", "quote": "This fictional study reports that random forest outperforms logistic regression on the held-out set", "surface": "random forest outperforms logistic regression"},
+            {"paragraph_id": "P3", "quote": "random forest achieved an accuracy of 0.82 and outperformed logistic regression", "surface": "random forest achieved an accuracy of 0.82 and outperformed logistic regression"}
+          ]
+        },
+        {
+          "local_id": "E7",
+          "type": "other",
+          "scope": "instance",
+          "name": "This fictional study",
+          "mentions": [
+            {"paragraph_id": "P1", "quote": "This fictional study reports that random forest outperforms logistic regression on the held-out set", "surface": "This fictional study"}
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "local_id": "R1",
+          "predicate": "APPLIES_TO",
+          "subject": "E1",
+          "object": "E2",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "evidence": [
+            {"paragraph_id": "P1", "quote": "we evaluated random forest (RF) for sleep-stage classification"}
+          ]
+        },
+        {
+          "local_id": "R2",
+          "predicate": "COMPARES_WITH",
+          "subject": "E1",
+          "object": "E4",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "evidence": [
+            {"paragraph_id": "P2", "quote": "We compared random forest with logistic regression"}
+          ]
+        },
+        {
+          "local_id": "R3",
+          "predicate": "OUTPERFORMS",
+          "subject": "E1",
+          "object": "E4",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {
+            "cohort": "private cohort of 40 participants",
+            "evaluation_set": "held-out set",
+            "metric": "accuracy",
+            "random forest": 0.82,
+            "logistic regression": 0.74
+          },
+          "evidence": [
+            {"paragraph_id": "P3", "quote": "On the held-out set, random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74)"},
+            {"paragraph_id": "P1", "quote": "We used a private cohort of 40 participants"}
+          ]
+        },
+        {
+          "local_id": "R4",
+          "predicate": "MEASURES",
+          "subject": "E1",
+          "object": "E3",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {
+            "cohort": "private cohort of 40 participants",
+            "evaluation_set": "held-out set",
+            "value": 0.82
+          },
+          "evidence": [
+            {"paragraph_id": "P3", "quote": "random forest achieved an accuracy of 0.82"},
+            {"paragraph_id": "P1", "quote": "We used a private cohort of 40 participants"}
+          ]
+        },
+        {
+          "local_id": "R5",
+          "predicate": "IMPROVES",
+          "subject": "E1",
+          "object": "E2",
+          "attribution": "cited",
+          "attributed_to": "previous studies",
+          "strength": "explicit",
+          "hedge": "hedged",
+          "evidence": [
+            {"paragraph_id": "P4", "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification"}
+          ],
+          "notes": "Attributed to previous studies, not a result of this paper."
+        },
+        {
+          "local_id": "R6",
+          "predicate": "REPORTS",
+          "subject": "E7",
+          "object": "E6",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {"scope": "held-out set"},
+          "evidence": [
+            {"paragraph_id": "P1", "quote": "This fictional study reports that random forest outperforms logistic regression on the held-out set"}
+          ]
+        },
+        {
+          "local_id": "R7",
+          "predicate": "ASSOCIATED_WITH",
+          "subject": "E3",
+          "object": "E5",
+          "attribution": "this_paper",
+          "strength": "cooccurrence",
+          "hedge": "none",
+          "evidence": [
+            {"paragraph_id": "P1", "quote": "We used a private cohort of 40 participants and reported accuracy on the held-out set"}
+          ],
+          "notes": "Deliberately cooccurrence-only: accuracy and the cohort are mentioned together, but no association relation is admitted."
+        }
+      ]
+    },
+    {
+      "source_id": "S2",
+      "entities": [
+        {
+          "local_id": "E1",
+          "type": "method",
+          "scope": "concept",
+          "name": "random forest",
+          "aliases": ["RF"],
+          "mentions": [
+            {"paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification", "surface": "random forest"},
+            {"paragraph_id": "Q2", "quote": "We trained random forest and gradient boosting on the public sleep cohort", "surface": "random forest"},
+            {"paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79", "surface": "Random forest"}
+          ]
+        },
+        {
+          "local_id": "E2",
+          "type": "task",
+          "scope": "concept",
+          "name": "sleep-stage classification",
+          "mentions": [
+            {"paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification", "surface": "sleep-stage classification"}
+          ]
+        },
+        {
+          "local_id": "E3",
+          "type": "metric",
+          "scope": "concept",
+          "name": "accuracy",
+          "mentions": [
+            {"paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79", "surface": "accuracy"},
+            {"paragraph_id": "Q3", "quote": "gradient boosting reached an accuracy of 0.81", "surface": "accuracy"}
+          ]
+        },
+        {
+          "local_id": "E4",
+          "type": "method",
+          "scope": "concept",
+          "name": "gradient boosting",
+          "mentions": [
+            {"paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification", "surface": "gradient boosting"},
+            {"paragraph_id": "Q2", "quote": "We trained random forest and gradient boosting on the public sleep cohort", "surface": "gradient boosting"}
+          ]
+        },
+        {
+          "local_id": "E5",
+          "type": "dataset",
+          "scope": "instance",
+          "name": "study cohort",
+          "aliases": ["public sleep cohort"],
+          "notes": "Independent public cohort of 120 participants. Not the same dataset as S1/E5.",
+          "mentions": [
+            {"paragraph_id": "Q1", "quote": "We used an independent public sleep cohort of 120 participants", "surface": "public sleep cohort"},
+            {"paragraph_id": "Q2", "quote": "We trained random forest and gradient boosting on the public sleep cohort", "surface": "public sleep cohort"},
+            {"paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort", "surface": "public sleep cohort"},
+            {"paragraph_id": "Q4", "quote": "our public sleep cohort of 120 participants", "surface": "public sleep cohort"}
+          ]
+        },
+        {
+          "local_id": "E6",
+          "type": "conclusion",
+          "scope": "instance",
+          "name": "gradient boosting outperforms random forest",
+          "mentions": [
+            {"paragraph_id": "Q1", "quote": "This fictional replication reports that gradient boosting outperforms random forest on the public sleep cohort", "surface": "gradient boosting outperforms random forest"},
+            {"paragraph_id": "Q3", "quote": "gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest on this cohort", "surface": "gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest"}
+          ]
+        },
+        {
+          "local_id": "E7",
+          "type": "other",
+          "scope": "instance",
+          "name": "This fictional replication",
+          "mentions": [
+            {"paragraph_id": "Q1", "quote": "This fictional replication reports that gradient boosting outperforms random forest on the public sleep cohort", "surface": "This fictional replication"}
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "local_id": "R1",
+          "predicate": "APPLIES_TO",
+          "subject": "E1",
+          "object": "E2",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "evidence": [
+            {"paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification"}
+          ]
+        },
+        {
+          "local_id": "R2",
+          "predicate": "APPLIES_TO",
+          "subject": "E4",
+          "object": "E2",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "evidence": [
+            {"paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification"}
+          ]
+        },
+        {
+          "local_id": "R3",
+          "predicate": "COMPARES_WITH",
+          "subject": "E1",
+          "object": "E4",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {"cohort": "public sleep cohort"},
+          "evidence": [
+            {"paragraph_id": "Q2", "quote": "We trained random forest and gradient boosting on the public sleep cohort, and we compared the two models"}
+          ]
+        },
+        {
+          "local_id": "R4",
+          "predicate": "OUTPERFORMS",
+          "subject": "E4",
+          "object": "E1",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {
+            "cohort": "public sleep cohort of 120 participants",
+            "metric": "accuracy",
+            "gradient boosting": 0.81,
+            "random forest": 0.79
+          },
+          "evidence": [
+            {"paragraph_id": "Q3", "quote": "gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest on this cohort"}
+          ]
+        },
+        {
+          "local_id": "R5",
+          "predicate": "MEASURES",
+          "subject": "E4",
+          "object": "E3",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {"cohort": "public sleep cohort", "value": 0.81},
+          "evidence": [
+            {"paragraph_id": "Q3", "quote": "gradient boosting reached an accuracy of 0.81"}
+          ]
+        },
+        {
+          "local_id": "R6",
+          "predicate": "MEASURES",
+          "subject": "E1",
+          "object": "E3",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {"cohort": "public sleep cohort", "value": 0.79},
+          "evidence": [
+            {"paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort"}
+          ]
+        },
+        {
+          "local_id": "R7",
+          "predicate": "REPORTS",
+          "subject": "E7",
+          "object": "E6",
+          "attribution": "this_paper",
+          "strength": "explicit",
+          "hedge": "none",
+          "conditions": {"scope": "public sleep cohort"},
+          "evidence": [
+            {"paragraph_id": "Q1", "quote": "This fictional replication reports that gradient boosting outperforms random forest on the public sleep cohort"}
+          ]
+        },
+        {
+          "local_id": "R8",
+          "predicate": "ASSOCIATED_WITH",
+          "subject": "E3",
+          "object": "E5",
+          "attribution": "this_paper",
+          "strength": "cooccurrence",
+          "hedge": "none",
+          "evidence": [
+            {"paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort"}
+          ],
+          "notes": "Deliberately cooccurrence-only; no association edge is admitted."
+        }
+      ]
+    }
+  ],
+  "alignments": [
+    {
+      "alignment_id": "A1",
+      "decision": "merge",
+      "members": [
+        {"source_id": "S1", "local_id": "E1"},
+        {"source_id": "S2", "local_id": "E1"}
+      ],
+      "basis": "exact_name",
+      "rationale": "Both papers name the generic method 'random forest' and use the abbreviation RF. This aligns the method concept only; it does not assert that the two studies trained the same model instance.",
+      "confidence": "high",
+      "preferred_label": "random forest",
+      "group_id": "M:random_forest",
+      "evidence": [
+        {"source_id": "S1", "paragraph_id": "P1", "quote": "we evaluated random forest (RF) for sleep-stage classification"},
+        {"source_id": "S2", "paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification"}
+      ]
+    },
+    {
+      "alignment_id": "A2",
+      "decision": "merge",
+      "members": [
+        {"source_id": "S1", "local_id": "E2"},
+        {"source_id": "S2", "local_id": "E2"}
+      ],
+      "basis": "exact_name",
+      "rationale": "Both papers use the exact task name 'sleep-stage classification'. This is a task concept alignment, not a claim about shared data or results.",
+      "confidence": "high",
+      "preferred_label": "sleep-stage classification",
+      "group_id": "M:sleep_stage_classification",
+      "evidence": [
+        {"source_id": "S1", "paragraph_id": "P1", "quote": "we evaluated random forest (RF) for sleep-stage classification"},
+        {"source_id": "S2", "paragraph_id": "Q1", "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification"}
+      ]
+    },
+    {
+      "alignment_id": "A3",
+      "decision": "merge",
+      "members": [
+        {"source_id": "S1", "local_id": "E3"},
+        {"source_id": "S2", "local_id": "E3"}
+      ],
+      "basis": "exact_name",
+      "rationale": "Both papers use the generic metric name 'accuracy'. This aligns the metric concept only. Values and evaluation conditions remain on separate source-bound MEASURES edges and are not pooled.",
+      "confidence": "medium",
+      "preferred_label": "accuracy",
+      "group_id": "M:accuracy",
+      "evidence": [
+        {"source_id": "S1", "paragraph_id": "P3", "quote": "random forest achieved an accuracy of 0.82"},
+        {"source_id": "S2", "paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort"}
+      ]
+    },
+    {
+      "alignment_id": "A4",
+      "decision": "do_not_merge",
+      "members": [
+        {"source_id": "S1", "local_id": "E5"},
+        {"source_id": "S2", "local_id": "E5"}
+      ],
+      "basis": "same_name_different_object",
+      "rationale": "Both local entity names are 'study cohort', but S1 is a private cohort of 40 participants and S2 is an independent public cohort of 120 participants. The papers state the samples are not the same. They must remain two instance nodes.",
+      "confidence": "high",
+      "evidence": [
+        {"source_id": "S1", "paragraph_id": "P1", "quote": "We used a private cohort of 40 participants"},
+        {"source_id": "S1", "paragraph_id": "P5", "quote": "The private cohort of 40 participants was not shared with other studies"},
+        {"source_id": "S2", "paragraph_id": "Q1", "quote": "We used an independent public sleep cohort of 120 participants"},
+        {"source_id": "S2", "paragraph_id": "Q4", "quote": "The private cohort of 40 participants in the earlier study is a different sample from our public sleep cohort of 120 participants"}
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "question": "Does the primary paper report that random forest outperforms logistic regression?",
+      "operation": "relation_check",
+      "params": {
+        "from": "random forest",
+        "to": "logistic regression",
+        "relation": "OUTPERFORMS",
+        "max_hops": 2
+      }
+    },
+    {
+      "query_id": "Q2",
+      "question": "Does the secondary paper report that gradient boosting outperforms random forest?",
+      "operation": "relation_check",
+      "params": {
+        "from": "gradient boosting",
+        "to": "random forest",
+        "relation": "OUTPERFORMS",
+        "max_hops": 2
+      }
+    },
+    {
+      "query_id": "Q3",
+      "question": "Does either paper directly report that random forest outperforms gradient boosting?",
+      "operation": "relation_check",
+      "params": {
+        "from": "random forest",
+        "to": "gradient boosting",
+        "relation": "OUTPERFORMS",
+        "max_hops": 2
+      }
+    },
+    {
+      "query_id": "Q4",
+      "question": "Which accuracy values are attached to random forest, and under what conditions?",
+      "operation": "get_edges",
+      "params": {
+        "subject": "random forest",
+        "relation": "MEASURES"
+      }
+    },
+    {
+      "query_id": "Q5",
+      "question": "Which dataset did the primary paper use?",
+      "operation": "find_nodes",
+      "params": {
+        "text": "study cohort",
+        "type": "dataset",
+        "source_id": "S1"
+      }
+    },
+    {
+      "query_id": "Q6",
+      "question": "What sources support the merged random-forest concept node?",
+      "operation": "node_evidence",
+      "params": {
+        "node": "M:random_forest"
+      }
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U1",
+      "type": "not_reported",
+      "source_id": "S2",
+      "description": "The secondary paper states that it did not test logistic regression, so logistic regression cannot be compared across both papers.",
+      "impact": "Cross-paper ranking involving logistic regression is unavailable.",
+      "evidence": [
+        {"source_id": "S2", "paragraph_id": "Q2", "quote": "We did not test logistic regression"}
+      ],
+      "searched": ["S2 Q2"]
+    },
+    {
+      "id": "U2",
+      "type": "no_direct_evidence",
+      "description": "No paper directly compares the primary paper's random forest model with the secondary paper's gradient boosting model. The cohorts differ, so a cross-paper performance ranking is not supported by a direct edge.",
+      "impact": "Do not synthesize a cross-paper 'best model' conclusion from the two accuracy values.",
+      "evidence": [
+        {"source_id": "S1", "paragraph_id": "P5", "quote": "The private cohort of 40 participants was not shared with other studies"},
+        {"source_id": "S2", "paragraph_id": "Q4", "quote": "The private cohort of 40 participants in the earlier study is a different sample from our public sleep cohort of 120 participants"}
+      ]
+    },
+    {
+      "id": "U3",
+      "type": "not_reported",
+      "description": "The supplied paragraphs do not report the hyperparameters or random seeds of either random forest model.",
+      "impact": "Exact model reproducibility cannot be determined from this material.",
+      "searched": ["S1 P1-P4", "S2 Q1-Q3"]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C1",
+      "description": "Apparent difference: random forest accuracy is 0.82 in S1 and 0.79 in S2. This is not a source-internal contradiction because the cohorts and evaluation sets differ.",
+      "status": "scope_difference",
+      "resolution": "Keep both values on source-bound edges; never pool them or present 0.82 as a cross-paper result.",
+      "evidence": [
+        {"source_id": "S1", "paragraph_id": "P3", "quote": "random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74)"},
+        {"source_id": "S2", "paragraph_id": "Q3", "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort"}
+      ]
+    }
+  ],
+  "change_log": [
+    {"at": "2026-01-01T00:00:00Z", "event": "initial_annotation", "details": "Synthetic demo annotations created from the two fictional papers."},
+    {"at": "2026-01-01T00:00:00Z", "event": "scope_guard", "details": "S1 R7 and S2 R8 are intentionally retained as cooccurrence-only and must not become graph edges."}
+  ],
+  "assessment": {
+    "summary": "Synthetic demo: two fictitious studies align on the random-forest method, sleep-stage classification task, and accuracy metric, while their study cohorts remain distinct. Each reported performance value stays on its own paper-local edge.",
+    "limitations": [
+      "This is a synthetic illustration, not an official case result or a benchmark score."
+    ]
+  }
+}

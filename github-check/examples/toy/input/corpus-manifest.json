@@ -1,0 +1,42 @@
+{
+  "case_id": "synthetic-kg-demo",
+  "corpus_id": "synthetic-kg-demo",
+  "description": "Two fictitious, independent papers used only to test the LKG toolkit. DOIs under 10.5555 are synthetic examples.",
+  "sources": [
+    {
+      "source_id": "S1",
+      "role": "primary",
+      "doi": "10.5555/lkg.demo.primary",
+      "title": "A Synthetic Benchmark of Random Forest for Sleep-Stage Classification",
+      "authors": [
+        "A. Example",
+        "B. Sample"
+      ],
+      "license": "CC0-1.0 (synthetic demo text)",
+      "url": "https://example.invalid/lkg-demo-primary",
+      "files": [
+        "primary-material.json",
+        "primary-publisher.xml"
+      ],
+      "sha256": "5212b5dcf9a80052b6f5226472edda69699a2ff48ed508eaf7b9a0e84cd908e9",
+      "source_hash": "9a1dea89fbeb9fde3003981e679df5f30c95fb21369f3de6ad835337ca6d8883"
+    },
+    {
+      "source_id": "S2",
+      "role": "secondary",
+      "doi": "10.5555/lkg.demo.secondary",
+      "title": "A Synthetic Replication of Tree-Based Models for Sleep-Stage Classification",
+      "authors": [
+        "C. Illustration"
+      ],
+      "license": "CC0-1.0 (synthetic demo text)",
+      "url": "https://example.invalid/lkg-demo-secondary",
+      "files": [
+        "secondary-material.json",
+        "secondary-publisher.xml"
+      ],
+      "sha256": "12b591ea5654efdebd01bee49474cc2d9ddc2fcd15bc5b9acb49c4ad5fa388d9",
+      "source_hash": "668dd8fe564773d9c74eefa9d64fa5f552984a46300178faac1bbf10f1689b62"
+    }
+  ]
+}

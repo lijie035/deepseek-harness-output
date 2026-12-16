@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/lkg/annotations.schema.json",
+  "title": "LKG analysis annotations",
+  "description": "One combined annotation document. A directory of per-paper/global parts is accepted by the toolkit; this schema describes the merged shape.",
+  "type": "object",
+  "required": ["case_id", "papers"],
+  "properties": {
+    "schema_version": {"const": "lkg-analysis/1.0"},
+    "case_id": {"type": "string"},
+    "notes": {"type": "string"},
+    "papers": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/paper"}
+    },
+    "alignments": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/alignment"}
+    },
+    "queries": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/query"}
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/uncertainty"}
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/conflict"}
+    },
+    "relation_types": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description"],
+        "properties": {
+          "description": {"type": "string"},
+          "symmetric": {"type": "boolean", "default": false}
+        }
+      }
+    },
+    "change_log": {"type": "array", "items": {}},
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string"},
+        "status_reason": {"type": "string"},
+        "summary": {"type": "string"},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["paragraph_id", "quote"],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "description": "Optional inside a paper-scoped relation/mention; required in global alignments/uncertainties/conflicts."
+        },
+        "paragraph_id": {"type": "string"},
+        "quote": {"type": "string"},
+        "surface": {"type": "string"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": ["local_id", "type", "scope", "name", "mentions"],
+      "properties": {
+        "local_id": {"type": "string"},
+        "type": {
+          "enum": ["researcher", "material", "method", "task", "metric", "conclusion",
+                   "dataset", "model", "organism", "gene_protein", "disease", "other"]
+        },
+        "scope": {"enum": ["concept", "instance"]},
+        "name": {"type": "string"},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "identifiers": {"type": "object"},
+        "attributes": {},
+        "uncertain": {"type": "boolean", "default": false},
+        "mentions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": ["local_id", "predicate", "subject", "object", "attribution", "strength", "evidence"],
+      "properties": {
+        "local_id": {"type": "string"},
+        "predicate": {"type": "string"},
+        "subject": {"type": "string"},
+        "object": {"type": "string"},
+        "attribution": {"enum": ["this_paper", "cited", "background", "hypothesis", "unknown"]},
+        "attributed_to": {"type": "string"},
+        "strength": {"enum": ["explicit", "indirect", "cooccurrence"]},
+        "hedge": {"enum": ["none", "hedged", "speculative", "counterfactual"]},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "conditions": {},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "paper": {
+      "type": "object",
+      "required": ["source_id", "entities", "relations"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+        "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "member": {
+      "type": "object",
+      "required": ["source_id", "local_id"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "local_id": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "alignment": {
+      "type": "object",
+      "required": ["alignment_id", "decision", "members", "rationale"],
+      "properties": {
+        "alignment_id": {"type": "string"},
+        "decision": {"enum": ["merge", "do_not_merge", "uncertain"]},
+        "members": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/member"}
+        },
+        "basis": {"type": "string"},
+        "rationale": {"type": "string"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "preferred_label": {"type": "string"},
+        "group_id": {"type": "string"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "query": {
+      "type": "object",
+      "required": ["query_id", "operation", "params"],
+      "properties": {
+        "query_id": {"type": "string"},
+        "question": {"type": "string"},
+        "operation": {
+          "enum": ["find_nodes", "node_evidence", "get_edges", "neighbors", "paths",
+                   "relation_check", "source_summary", "relation_types", "stats", "unsupported"]
+        },
+        "params": {"type": "object"},
+        "purpose": {"type": "string"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["type", "description"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {
+          "enum": ["not_reported", "cannot_determine", "ambiguous", "conflict",
+                   "unresolved_identity", "no_direct_evidence", "input_missing", "parse_failure", "other"]
+        },
+        "description": {"type": "string"},
+        "impact": {"type": "string"},
+        "source_id": {"type": "string"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "searched": {},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "conflict": {
+      "type": "object",
+      "required": ["id", "description", "evidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "description": {"type": "string"},
+        "status": {"enum": ["unresolved", "resolved", "scope_difference", "not_a_conflict"]},
+        "resolution": {"type": "string"},
+        "scope": {},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

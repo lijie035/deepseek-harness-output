@@ -1,0 +1,22 @@
+{
+  "contract_fields": {
+    "main_result": "SYNTHETIC DEMO ONLY. The two fictional papers align on the generic method 'random forest', the task 'sleep-stage classification', and the metric 'accuracy'. S1 reports accuracy 0.82 for random forest versus 0.74 for logistic regression on a private cohort of 40 participants; S2 reports 0.79 for random forest versus 0.81 for gradient boosting on an independent public cohort of 120 participants. These values are never pooled across papers.",
+    "evidence_map": {
+      "S1": ["P1", "P2", "P3", "P4", "P5"],
+      "S2": ["Q1", "Q2", "Q3", "Q4"]
+    },
+    "query_answers": [
+      {"query_id": "Q1", "status": "answered", "summary": "S1 has a direct OUTPERFORMS edge from random forest to logistic regression."},
+      {"query_id": "Q2", "status": "answered", "summary": "S2 has a direct OUTPERFORMS edge from gradient boosting to random forest."},
+      {"query_id": "Q3", "status": "not_found", "summary": "No forward OUTPERFORMS edge from random forest to gradient boosting was found; the graph does not support that direction."},
+      {"query_id": "Q4", "status": "answered", "summary": "Two separate MEASURES edges exist: S1 accuracy 0.82 (private cohort, held-out set) and S2 accuracy 0.79 (public sleep cohort)."},
+      {"query_id": "Q5", "status": "answered", "summary": "The primary source uses one study-cohort dataset node (S1/E5), distinct from the secondary source's cohort node."},
+      {"query_id": "Q6", "status": "answered", "summary": "The merged method node carries source-bound mentions from S1 P1/P2/P4 and S2 Q1/Q2/Q3."}
+    ]
+  },
+  "status": "success",
+  "summary": "Synthetic two-paper demonstration of an evidence-bound literature graph: conservative concept alignment, paper-local edges and conditions, an explicit do-not-merge decision for two different cohorts, and six executed queries with source-level evidence.",
+  "limitations": [
+    "THIS IS A SYNTHETIC EXAMPLE, not an official case result. The two papers, findings, and numbers are fictional and must not be cited as real research."
+  ]
+}

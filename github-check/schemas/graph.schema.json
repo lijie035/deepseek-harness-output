@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/lkg/graph.schema.json",
+  "title": "LKG graph export",
+  "type": "object",
+  "required": ["schema_version", "case_id", "sources", "nodes", "edges", "stats"],
+  "properties": {
+    "schema_version": {"const": "lkg-graph/1.0"},
+    "case_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "generator": {"type": "object"},
+    "policy": {"type": "object"},
+    "relation_types": {"type": "object"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "paragraph_count"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "doi": {"type": ["string", "null"]},
+          "title": {"type": ["string", "null"]},
+          "authors": {},
+          "license": {},
+          "role": {"type": ["string", "null"]},
+          "files": {"type": "array", "items": {"type": "string"}},
+          "hashes": {"type": "object"},
+          "paragraph_count": {"type": "integer"},
+          "derived_paragraph_ids": {"type": "integer"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "type", "scope", "evidence", "source_ids", "member_refs"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "type": {"type": "string"},
+          "scope": {"enum": ["concept", "instance"]},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "identifiers": {"type": "object"},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "member_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "local_id"],
+              "properties": {
+                "source_id": {"type": "string"},
+                "local_id": {"type": "string"}
+              }
+            }
+          },
+          "merged": {"type": "boolean"},
+          "alignment_ids": {"type": "array", "items": {"type": "string"}},
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/evidence"}
+          },
+          "status": {"enum": ["supported", "uncertain"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "subject", "object", "source_id", "attribution", "strength", "evidence"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"type": "string"},
+          "subject": {"type": "string"},
+          "object": {"type": "string"},
+          "source_id": {"type": "string"},
+          "direction": {"enum": ["subject_to_object", "symmetric"]},
+          "attribution": {"enum": ["this_paper", "cited", "background", "hypothesis", "unknown"]},
+          "claim_owner": {"type": "string"},
+          "attributed_to": {"type": ["string", "null"]},
+          "strength": {"const": "explicit"},
+          "hedge": {"enum": ["none", "hedged", "speculative", "counterfactual"]},
+          "conditions": {},
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/evidence"}
+          },
+          "status": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "excluded_relations": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "alignment": {
+      "type": "object",
+      "properties": {
+        "merges": {"type": "array"},
+        "do_not_merge": {"type": "array"},
+        "uncertain": {"type": "array"},
+        "candidates": {"type": "array"}
+      }
+    },
+    "uncertainties": {"type": "array"},
+    "conflicts": {"type": "array"},
+    "queries": {"type": "array"},
+    "stats": {"type": "object"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "paragraph_id", "quote"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "source_id": {"type": "string"},
+        "paragraph_id": {"type": "string"},
+        "quote": {"type": "string"},
+        "surface": {"type": "string"},
+        "section": {"type": ["string", "null"]},
+        "kind": {"type": "string"},
+        "locator_type": {"enum": ["jats_paragraph_id", "derived_paragraph_id"]},
+        "locator": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

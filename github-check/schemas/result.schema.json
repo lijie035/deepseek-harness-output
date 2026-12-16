@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/lkg/result.schema.json",
+  "title": "LKG final result",
+  "description": "Additional top-level properties are allowed for case-specific output_contract fields.",
+  "type": "object",
+  "required": [
+    "schema_version", "case_id", "status", "summary", "main_results",
+    "graph", "queries", "evidence", "sources", "limitations",
+    "unresolved_fields", "change_log"
+  ],
+  "properties": {
+    "schema_version": {"const": "lkg-result/1.0"},
+    "case_id": {"type": "string"},
+    "status": {"enum": ["success", "partial", "cannot_determine", "refused"]},
+    "status_zh": {"type": "string"},
+    "status_reason": {"type": "string"},
+    "summary": {"type": "string"},
+    "input": {"type": "object"},
+    "input_contract": {},
+    "required_fields": {"type": "array", "items": {"type": "string"}},
+    "unresolved_fields": {"type": "array", "items": {"type": "string"}},
+    "main_results": {"type": "object"},
+    "graph": {"type": "object"},
+    "queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["query_id", "operation", "status"],
+        "properties": {
+          "query_id": {"type": "string"},
+          "question": {"type": ["string", "null"]},
+          "operation": {"type": "string"},
+          "status": {"enum": ["answered", "not_found", "ambiguous", "error"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "query_execution": {"type": "object"},
+    "evidence": {
+      "type": "object",
+      "required": ["items", "total_unique"],
+      "properties": {
+        "total_unique": {"type": "integer"},
+        "items": {"type": "array", "items": {"type": "object"}},
+        "policy": {"type": "object"},
+        "by_source": {"type": "object"},
+        "locator_type_counts": {"type": "object"}
+      }
+    },
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "excluded_relations": {"type": "array"},
+    "alignment": {"type": "object"},
+    "uncertainties": {"type": "array"},
+    "conflicts": {"type": "array"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array"},
+    "change_log": {"type": "array"},
+    "outputs": {"type": "object"},
+    "run": {"type": "object"},
+    "policy": {},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}
