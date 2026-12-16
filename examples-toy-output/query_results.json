@@ -1,0 +1,1381 @@
+{
+  "schema_version": "lkg-query-results/1.0",
+  "generated_at": "2026-12-16T07:42:47Z",
+  "case_id": "synthetic-kg-demo",
+  "graph_sha256": "c1d7901f92c98a84af525415fa049c3f8490c6f51459b4889b12938b81d36dc7",
+  "execution": {
+    "query_count": 6,
+    "status_counts": {
+      "answered": 5,
+      "not_found": 1
+    },
+    "default_path_policy": "source-consistent unless params.cross_source=true"
+  },
+  "results": [
+    {
+      "query_id": "Q1",
+      "question": "Does the primary paper report that random forest outperforms logistic regression?",
+      "operation": "relation_check",
+      "params": {
+        "from": "random forest",
+        "to": "logistic regression",
+        "relation": "OUTPERFORMS",
+        "max_hops": 2
+      },
+      "status": "answered",
+      "answer": "Direct explicit edge(s) exist: random forest --OUTPERFORMS--> logistic regression (paper=S1; status=asserted; attribution=this_paper) [condition: {'cohort': 'private cohort of 40 participants', 'evaluation_set': 'held-out set', 'metric': 'accuracy', 'random forest': 0.82, 'logistic regression': 0.74}]",
+      "direct_edges": [
+        {
+          "id": "S1:R3",
+          "type": "OUTPERFORMS",
+          "subject": "M:random_forest",
+          "object": "S1:E4",
+          "subject_label": "random forest",
+          "object_label": "logistic regression",
+          "source_id": "S1",
+          "direction": "subject_to_object",
+          "attribution": "this_paper",
+          "claim_owner": "this_paper",
+          "attributed_to": null,
+          "strength": "explicit",
+          "hedge": "none",
+          "confidence": null,
+          "conditions": {
+            "cohort": "private cohort of 40 participants",
+            "evaluation_set": "held-out set",
+            "metric": "accuracy",
+            "random forest": 0.82,
+            "logistic regression": 0.74
+          },
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P3",
+              "quote": "On the held-out set, random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74)",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P3",
+              "evidence_id": "ev:442cdc976dd8"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "We used a private cohort of 40 participants",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:e274e0bdd061"
+            }
+          ],
+          "status": "asserted",
+          "notes": null
+        }
+      ],
+      "indirect_paths": [],
+      "nodes": [
+        {
+          "id": "M:random_forest",
+          "label": "random forest",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [
+            "RF"
+          ],
+          "identifiers": {},
+          "source_ids": [
+            "S1",
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "name": "random forest"
+            },
+            {
+              "source_id": "S2",
+              "local_id": "E1",
+              "name": "random forest"
+            }
+          ],
+          "merged": true,
+          "alignment_ids": [
+            "A1"
+          ],
+          "merge_basis": [
+            "exact_name"
+          ],
+          "merge_rationale": [
+            "Both papers name the generic method 'random forest' and use the abbreviation RF. This aligns the method concept only; it does not assert that the two studies trained the same model instance."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "we evaluated random forest (RF) for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:c3123293d07f"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P2",
+              "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P2",
+              "evidence_id": "ev:62c0f57f178a"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P4",
+              "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification",
+              "surface": "random forest",
+              "section": "Related work",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P4",
+              "evidence_id": "ev:1eac51f4b792"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q1",
+              "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q1",
+              "evidence_id": "ev:b89ae09497fa"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q2",
+              "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q2",
+              "evidence_id": "ev:f324af2014f1"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "Random forest reached an accuracy of 0.79",
+              "surface": "Random forest",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:ec22b406e956"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "note": "Generic method concept; the trained model instance is not claimed to be shared with S2."
+            }
+          ]
+        },
+        {
+          "id": "S1:E4",
+          "label": "logistic regression",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [],
+          "identifiers": {},
+          "source_ids": [
+            "S1"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E4",
+              "name": "logistic regression"
+            }
+          ],
+          "merged": false,
+          "alignment_ids": [],
+          "merge_basis": [],
+          "merge_rationale": [],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P2",
+              "quote": "We compared random forest with logistic regression",
+              "surface": "logistic regression",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P2",
+              "evidence_id": "ev:71b82f3610c5"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P3",
+              "quote": "outperformed logistic regression (accuracy 0.74)",
+              "surface": "logistic regression",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P3",
+              "evidence_id": "ev:d420f5fce507"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "S1:R3",
+          "type": "OUTPERFORMS",
+          "subject": "M:random_forest",
+          "object": "S1:E4",
+          "subject_label": "random forest",
+          "object_label": "logistic regression",
+          "source_id": "S1",
+          "direction": "subject_to_object",
+          "attribution": "this_paper",
+          "claim_owner": "this_paper",
+          "attributed_to": null,
+          "strength": "explicit",
+          "hedge": "none",
+          "confidence": null,
+          "conditions": {
+            "cohort": "private cohort of 40 participants",
+            "evaluation_set": "held-out set",
+            "metric": "accuracy",
+            "random forest": 0.82,
+            "logistic regression": 0.74
+          },
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P3",
+              "quote": "On the held-out set, random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74)",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P3",
+              "evidence_id": "ev:442cdc976dd8"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "We used a private cohort of 40 participants",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:e274e0bdd061"
+            }
+          ],
+          "status": "asserted",
+          "notes": null
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "P3",
+          "quote": "On the held-out set, random forest achieved an accuracy of 0.82 and outperformed logistic regression (accuracy 0.74)",
+          "section": "Results",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P3",
+          "evidence_id": "ev:442cdc976dd8"
+        },
+        {
+          "source_id": "S1",
+          "paragraph_id": "P1",
+          "quote": "We used a private cohort of 40 participants",
+          "section": "Abstract",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P1",
+          "evidence_id": "ev:e274e0bdd061"
+        }
+      ],
+      "properties": {
+        "cross_source": false,
+        "source_id": null
+      },
+      "limitations": [],
+      "elapsed_ms": 0.08
+    },
+    {
+      "query_id": "Q2",
+      "question": "Does the secondary paper report that gradient boosting outperforms random forest?",
+      "operation": "relation_check",
+      "params": {
+        "from": "gradient boosting",
+        "to": "random forest",
+        "relation": "OUTPERFORMS",
+        "max_hops": 2
+      },
+      "status": "answered",
+      "answer": "Direct explicit edge(s) exist: gradient boosting --OUTPERFORMS--> random forest (paper=S2; status=asserted; attribution=this_paper) [condition: {'cohort': 'public sleep cohort of 120 participants', 'metric': 'accuracy', 'gradient boosting': 0.81, 'random forest': 0.79}]",
+      "direct_edges": [
+        {
+          "id": "S2:R4",
+          "type": "OUTPERFORMS",
+          "subject": "S2:E4",
+          "object": "M:random_forest",
+          "subject_label": "gradient boosting",
+          "object_label": "random forest",
+          "source_id": "S2",
+          "direction": "subject_to_object",
+          "attribution": "this_paper",
+          "claim_owner": "this_paper",
+          "attributed_to": null,
+          "strength": "explicit",
+          "hedge": "none",
+          "confidence": null,
+          "conditions": {
+            "cohort": "public sleep cohort of 120 participants",
+            "metric": "accuracy",
+            "gradient boosting": 0.81,
+            "random forest": 0.79
+          },
+          "evidence": [
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest on this cohort",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:fd96d84d0a86"
+            }
+          ],
+          "status": "asserted",
+          "notes": null
+        }
+      ],
+      "indirect_paths": [],
+      "nodes": [
+        {
+          "id": "S2:E4",
+          "label": "gradient boosting",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [],
+          "identifiers": {},
+          "source_ids": [
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S2",
+              "local_id": "E4",
+              "name": "gradient boosting"
+            }
+          ],
+          "merged": false,
+          "alignment_ids": [],
+          "merge_basis": [],
+          "merge_rationale": [],
+          "evidence": [
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q1",
+              "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+              "surface": "gradient boosting",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q1",
+              "evidence_id": "ev:19503a9daf90"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q2",
+              "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+              "surface": "gradient boosting",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q2",
+              "evidence_id": "ev:85ce67452dd0"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": null
+        },
+        {
+          "id": "M:random_forest",
+          "label": "random forest",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [
+            "RF"
+          ],
+          "identifiers": {},
+          "source_ids": [
+            "S1",
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "name": "random forest"
+            },
+            {
+              "source_id": "S2",
+              "local_id": "E1",
+              "name": "random forest"
+            }
+          ],
+          "merged": true,
+          "alignment_ids": [
+            "A1"
+          ],
+          "merge_basis": [
+            "exact_name"
+          ],
+          "merge_rationale": [
+            "Both papers name the generic method 'random forest' and use the abbreviation RF. This aligns the method concept only; it does not assert that the two studies trained the same model instance."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "we evaluated random forest (RF) for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:c3123293d07f"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P2",
+              "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P2",
+              "evidence_id": "ev:62c0f57f178a"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P4",
+              "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification",
+              "surface": "random forest",
+              "section": "Related work",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P4",
+              "evidence_id": "ev:1eac51f4b792"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q1",
+              "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q1",
+              "evidence_id": "ev:b89ae09497fa"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q2",
+              "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q2",
+              "evidence_id": "ev:f324af2014f1"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "Random forest reached an accuracy of 0.79",
+              "surface": "Random forest",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:ec22b406e956"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "note": "Generic method concept; the trained model instance is not claimed to be shared with S2."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "S2:R4",
+          "type": "OUTPERFORMS",
+          "subject": "S2:E4",
+          "object": "M:random_forest",
+          "subject_label": "gradient boosting",
+          "object_label": "random forest",
+          "source_id": "S2",
+          "direction": "subject_to_object",
+          "attribution": "this_paper",
+          "claim_owner": "this_paper",
+          "attributed_to": null,
+          "strength": "explicit",
+          "hedge": "none",
+          "confidence": null,
+          "conditions": {
+            "cohort": "public sleep cohort of 120 participants",
+            "metric": "accuracy",
+            "gradient boosting": 0.81,
+            "random forest": 0.79
+          },
+          "evidence": [
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest on this cohort",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:fd96d84d0a86"
+            }
+          ],
+          "status": "asserted",
+          "notes": null
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "S2",
+          "paragraph_id": "Q3",
+          "quote": "gradient boosting reached an accuracy of 0.81 and therefore outperformed random forest on this cohort",
+          "section": "Results",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph Q3",
+          "evidence_id": "ev:fd96d84d0a86"
+        }
+      ],
+      "properties": {
+        "cross_source": false,
+        "source_id": null
+      },
+      "limitations": [],
+      "elapsed_ms": 0.03
+    },
+    {
+      "query_id": "Q3",
+      "question": "Does either paper directly report that random forest outperforms gradient boosting?",
+      "operation": "relation_check",
+      "params": {
+        "from": "random forest",
+        "to": "gradient boosting",
+        "relation": "OUTPERFORMS",
+        "max_hops": 2
+      },
+      "status": "not_found",
+      "answer": "No direct edge and no qualifying path explain 'random forest' -> 'gradient boosting' under the requested constraints.",
+      "direct_edges": [],
+      "indirect_paths": [],
+      "nodes": [
+        {
+          "id": "M:random_forest",
+          "label": "random forest",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [
+            "RF"
+          ],
+          "identifiers": {},
+          "source_ids": [
+            "S1",
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "name": "random forest"
+            },
+            {
+              "source_id": "S2",
+              "local_id": "E1",
+              "name": "random forest"
+            }
+          ],
+          "merged": true,
+          "alignment_ids": [
+            "A1"
+          ],
+          "merge_basis": [
+            "exact_name"
+          ],
+          "merge_rationale": [
+            "Both papers name the generic method 'random forest' and use the abbreviation RF. This aligns the method concept only; it does not assert that the two studies trained the same model instance."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "we evaluated random forest (RF) for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:c3123293d07f"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P2",
+              "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P2",
+              "evidence_id": "ev:62c0f57f178a"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P4",
+              "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification",
+              "surface": "random forest",
+              "section": "Related work",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P4",
+              "evidence_id": "ev:1eac51f4b792"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q1",
+              "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q1",
+              "evidence_id": "ev:b89ae09497fa"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q2",
+              "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q2",
+              "evidence_id": "ev:f324af2014f1"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "Random forest reached an accuracy of 0.79",
+              "surface": "Random forest",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:ec22b406e956"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "note": "Generic method concept; the trained model instance is not claimed to be shared with S2."
+            }
+          ]
+        },
+        {
+          "id": "S2:E4",
+          "label": "gradient boosting",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [],
+          "identifiers": {},
+          "source_ids": [
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S2",
+              "local_id": "E4",
+              "name": "gradient boosting"
+            }
+          ],
+          "merged": false,
+          "alignment_ids": [],
+          "merge_basis": [],
+          "merge_rationale": [],
+          "evidence": [
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q1",
+              "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+              "surface": "gradient boosting",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q1",
+              "evidence_id": "ev:19503a9daf90"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q2",
+              "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+              "surface": "gradient boosting",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q2",
+              "evidence_id": "ev:85ce67452dd0"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": null
+        }
+      ],
+      "edges": [],
+      "limitations": [
+        "No matching explicit evidence was found in this graph. This is NOT proof that the relation is absent from the papers: it may be unreported, outside the annotation scope, or expressed only indirectly. Check the paper text and the uncertainties/limitations ledger."
+      ],
+      "properties": {
+        "cross_source": false,
+        "source_id": null
+      },
+      "elapsed_ms": 0.02
+    },
+    {
+      "query_id": "Q4",
+      "question": "Which accuracy values are attached to random forest, and under what conditions?",
+      "operation": "get_edges",
+      "params": {
+        "subject": "random forest",
+        "relation": "MEASURES"
+      },
+      "status": "answered",
+      "answer": "2 edge(s) found: random forest --MEASURES--> accuracy (paper=S1; status=asserted; attribution=this_paper) [condition: {'cohort': 'private cohort of 40 participants', 'evaluation_set': 'held-out set', 'value': 0.82}]; random forest --MEASURES--> accuracy (paper=S2; status=asserted; attribution=this_paper) [condition: {'cohort': 'public sleep cohort', 'value': 0.79}]",
+      "edges": [
+        {
+          "id": "S1:R4",
+          "type": "MEASURES",
+          "subject": "M:random_forest",
+          "object": "M:accuracy",
+          "subject_label": "random forest",
+          "object_label": "accuracy",
+          "source_id": "S1",
+          "direction": "subject_to_object",
+          "attribution": "this_paper",
+          "claim_owner": "this_paper",
+          "attributed_to": null,
+          "strength": "explicit",
+          "hedge": "none",
+          "confidence": null,
+          "conditions": {
+            "cohort": "private cohort of 40 participants",
+            "evaluation_set": "held-out set",
+            "value": 0.82
+          },
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P3",
+              "quote": "random forest achieved an accuracy of 0.82",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P3",
+              "evidence_id": "ev:7744fdb1e9d4"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "We used a private cohort of 40 participants",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:e274e0bdd061"
+            }
+          ],
+          "status": "asserted",
+          "notes": null
+        },
+        {
+          "id": "S2:R6",
+          "type": "MEASURES",
+          "subject": "M:random_forest",
+          "object": "M:accuracy",
+          "subject_label": "random forest",
+          "object_label": "accuracy",
+          "source_id": "S2",
+          "direction": "subject_to_object",
+          "attribution": "this_paper",
+          "claim_owner": "this_paper",
+          "attributed_to": null,
+          "strength": "explicit",
+          "hedge": "none",
+          "confidence": null,
+          "conditions": {
+            "cohort": "public sleep cohort",
+            "value": 0.79
+          },
+          "evidence": [
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:1606a3f483de"
+            }
+          ],
+          "status": "asserted",
+          "notes": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "M:random_forest",
+          "label": "random forest",
+          "type": "method",
+          "scope": "concept",
+          "aliases": [
+            "RF"
+          ],
+          "identifiers": {},
+          "source_ids": [
+            "S1",
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "name": "random forest"
+            },
+            {
+              "source_id": "S2",
+              "local_id": "E1",
+              "name": "random forest"
+            }
+          ],
+          "merged": true,
+          "alignment_ids": [
+            "A1"
+          ],
+          "merge_basis": [
+            "exact_name"
+          ],
+          "merge_rationale": [
+            "Both papers name the generic method 'random forest' and use the abbreviation RF. This aligns the method concept only; it does not assert that the two studies trained the same model instance."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "we evaluated random forest (RF) for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:c3123293d07f"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P2",
+              "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P2",
+              "evidence_id": "ev:62c0f57f178a"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P4",
+              "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification",
+              "surface": "random forest",
+              "section": "Related work",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P4",
+              "evidence_id": "ev:1eac51f4b792"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q1",
+              "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+              "surface": "random forest",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q1",
+              "evidence_id": "ev:b89ae09497fa"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q2",
+              "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+              "surface": "random forest",
+              "section": "Methods",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q2",
+              "evidence_id": "ev:f324af2014f1"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "Random forest reached an accuracy of 0.79",
+              "surface": "Random forest",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:ec22b406e956"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": [
+            {
+              "source_id": "S1",
+              "local_id": "E1",
+              "note": "Generic method concept; the trained model instance is not claimed to be shared with S2."
+            }
+          ]
+        },
+        {
+          "id": "M:accuracy",
+          "label": "accuracy",
+          "type": "metric",
+          "scope": "concept",
+          "aliases": [],
+          "identifiers": {},
+          "source_ids": [
+            "S1",
+            "S2"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E3",
+              "name": "accuracy"
+            },
+            {
+              "source_id": "S2",
+              "local_id": "E3",
+              "name": "accuracy"
+            }
+          ],
+          "merged": true,
+          "alignment_ids": [
+            "A3"
+          ],
+          "merge_basis": [
+            "exact_name"
+          ],
+          "merge_rationale": [
+            "Both papers use the generic metric name 'accuracy'. This aligns the metric concept only. Values and evaluation conditions remain on separate source-bound MEASURES edges and are not pooled."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "reported accuracy on the held-out set",
+              "surface": "accuracy",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:de00c503f19b"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P3",
+              "quote": "random forest achieved an accuracy of 0.82",
+              "surface": "accuracy",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P3",
+              "evidence_id": "ev:d548273e2eef"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "Random forest reached an accuracy of 0.79",
+              "surface": "accuracy",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:d9372ce2d9ce"
+            },
+            {
+              "source_id": "S2",
+              "paragraph_id": "Q3",
+              "quote": "gradient boosting reached an accuracy of 0.81",
+              "surface": "accuracy",
+              "section": "Results",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph Q3",
+              "evidence_id": "ev:19eebb8e1b36"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": [
+            {
+              "source_id": "S1",
+              "local_id": "E3",
+              "note": "Metric concept only. Values and evaluation conditions stay on paper-local edges."
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "P3",
+          "quote": "random forest achieved an accuracy of 0.82",
+          "section": "Results",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P3",
+          "evidence_id": "ev:7744fdb1e9d4"
+        },
+        {
+          "source_id": "S1",
+          "paragraph_id": "P1",
+          "quote": "We used a private cohort of 40 participants",
+          "section": "Abstract",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P1",
+          "evidence_id": "ev:e274e0bdd061"
+        },
+        {
+          "source_id": "S2",
+          "paragraph_id": "Q3",
+          "quote": "Random forest reached an accuracy of 0.79 on the public sleep cohort",
+          "section": "Results",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph Q3",
+          "evidence_id": "ev:1606a3f483de"
+        }
+      ],
+      "limitations": [],
+      "elapsed_ms": 0.02
+    },
+    {
+      "query_id": "Q5",
+      "question": "Which dataset did the primary paper use?",
+      "operation": "find_nodes",
+      "params": {
+        "text": "study cohort",
+        "type": "dataset",
+        "source_id": "S1"
+      },
+      "status": "answered",
+      "answer": "1 node(s) matched; showing 1.",
+      "nodes": [
+        {
+          "id": "S1:E5",
+          "label": "study cohort",
+          "type": "dataset",
+          "scope": "instance",
+          "aliases": [
+            "private cohort"
+          ],
+          "identifiers": {},
+          "source_ids": [
+            "S1"
+          ],
+          "member_refs": [
+            {
+              "source_id": "S1",
+              "local_id": "E5",
+              "name": "study cohort"
+            }
+          ],
+          "merged": false,
+          "alignment_ids": [],
+          "merge_basis": [],
+          "merge_rationale": [],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "P1",
+              "quote": "We used a private cohort of 40 participants",
+              "surface": "private cohort",
+              "section": "Abstract",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P1",
+              "evidence_id": "ev:a962d876e807"
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "P5",
+              "quote": "The private cohort of 40 participants was not shared with other studies",
+              "surface": "private cohort",
+              "section": "Limitations",
+              "kind": "body",
+              "locator_type": "jats_paragraph_id",
+              "locator": "JATS paragraph P5",
+              "evidence_id": "ev:52971a99627f"
+            }
+          ],
+          "attributes_by_source": [],
+          "status": "supported",
+          "notes": [
+            {
+              "source_id": "S1",
+              "local_id": "E5",
+              "note": "A paper-local sample of 40 participants. Not the same cohort as S2/E5."
+            }
+          ]
+        }
+      ],
+      "node_matches": [
+        "S1:E5"
+      ],
+      "note": "Substring matching can return more than one object; use an explicit node id for exact follow-up.",
+      "limitations": [],
+      "elapsed_ms": 0.02
+    },
+    {
+      "query_id": "Q6",
+      "question": "What sources support the merged random-forest concept node?",
+      "operation": "node_evidence",
+      "params": {
+        "node": "M:random_forest"
+      },
+      "status": "answered",
+      "answer": "6 evidence item(s) for node 'random forest'.",
+      "node": {
+        "id": "M:random_forest",
+        "label": "random forest",
+        "type": "method",
+        "scope": "concept",
+        "aliases": [
+          "RF"
+        ],
+        "identifiers": {},
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "member_refs": [
+          {
+            "source_id": "S1",
+            "local_id": "E1",
+            "name": "random forest"
+          },
+          {
+            "source_id": "S2",
+            "local_id": "E1",
+            "name": "random forest"
+          }
+        ],
+        "merged": true,
+        "alignment_ids": [
+          "A1"
+        ],
+        "merge_basis": [
+          "exact_name"
+        ],
+        "merge_rationale": [
+          "Both papers name the generic method 'random forest' and use the abbreviation RF. This aligns the method concept only; it does not assert that the two studies trained the same model instance."
+        ],
+        "evidence": [
+          {
+            "source_id": "S1",
+            "paragraph_id": "P1",
+            "quote": "we evaluated random forest (RF) for sleep-stage classification",
+            "surface": "random forest",
+            "section": "Abstract",
+            "kind": "body",
+            "locator_type": "jats_paragraph_id",
+            "locator": "JATS paragraph P1",
+            "evidence_id": "ev:c3123293d07f"
+          },
+          {
+            "source_id": "S1",
+            "paragraph_id": "P2",
+            "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)",
+            "surface": "random forest",
+            "section": "Methods",
+            "kind": "body",
+            "locator_type": "jats_paragraph_id",
+            "locator": "JATS paragraph P2",
+            "evidence_id": "ev:62c0f57f178a"
+          },
+          {
+            "source_id": "S1",
+            "paragraph_id": "P4",
+            "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification",
+            "surface": "random forest",
+            "section": "Related work",
+            "kind": "body",
+            "locator_type": "jats_paragraph_id",
+            "locator": "JATS paragraph P4",
+            "evidence_id": "ev:1eac51f4b792"
+          },
+          {
+            "source_id": "S2",
+            "paragraph_id": "Q1",
+            "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+            "surface": "random forest",
+            "section": "Abstract",
+            "kind": "body",
+            "locator_type": "jats_paragraph_id",
+            "locator": "JATS paragraph Q1",
+            "evidence_id": "ev:b89ae09497fa"
+          },
+          {
+            "source_id": "S2",
+            "paragraph_id": "Q2",
+            "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+            "surface": "random forest",
+            "section": "Methods",
+            "kind": "body",
+            "locator_type": "jats_paragraph_id",
+            "locator": "JATS paragraph Q2",
+            "evidence_id": "ev:f324af2014f1"
+          },
+          {
+            "source_id": "S2",
+            "paragraph_id": "Q3",
+            "quote": "Random forest reached an accuracy of 0.79",
+            "surface": "Random forest",
+            "section": "Results",
+            "kind": "body",
+            "locator_type": "jats_paragraph_id",
+            "locator": "JATS paragraph Q3",
+            "evidence_id": "ev:ec22b406e956"
+          }
+        ],
+        "attributes_by_source": [],
+        "status": "supported",
+        "notes": [
+          {
+            "source_id": "S1",
+            "local_id": "E1",
+            "note": "Generic method concept; the trained model instance is not claimed to be shared with S2."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "P1",
+          "quote": "we evaluated random forest (RF) for sleep-stage classification",
+          "surface": "random forest",
+          "section": "Abstract",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P1",
+          "evidence_id": "ev:c3123293d07f"
+        },
+        {
+          "source_id": "S1",
+          "paragraph_id": "P2",
+          "quote": "We trained a random forest classifier on features extracted from electroencephalography (EEG)",
+          "surface": "random forest",
+          "section": "Methods",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P2",
+          "evidence_id": "ev:62c0f57f178a"
+        },
+        {
+          "source_id": "S1",
+          "paragraph_id": "P4",
+          "quote": "Previous studies have reported that random forest (RF) can improve sleep-stage classification",
+          "surface": "random forest",
+          "section": "Related work",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph P4",
+          "evidence_id": "ev:1eac51f4b792"
+        },
+        {
+          "source_id": "S2",
+          "paragraph_id": "Q1",
+          "quote": "we evaluated random forest (RF) and gradient boosting for sleep-stage classification",
+          "surface": "random forest",
+          "section": "Abstract",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph Q1",
+          "evidence_id": "ev:b89ae09497fa"
+        },
+        {
+          "source_id": "S2",
+          "paragraph_id": "Q2",
+          "quote": "We trained random forest and gradient boosting on the public sleep cohort",
+          "surface": "random forest",
+          "section": "Methods",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph Q2",
+          "evidence_id": "ev:f324af2014f1"
+        },
+        {
+          "source_id": "S2",
+          "paragraph_id": "Q3",
+          "quote": "Random forest reached an accuracy of 0.79",
+          "surface": "Random forest",
+          "section": "Results",
+          "kind": "body",
+          "locator_type": "jats_paragraph_id",
+          "locator": "JATS paragraph Q3",
+          "evidence_id": "ev:ec22b406e956"
+        }
+      ],
+      "limitations": [],
+      "elapsed_ms": 0.0
+    }
+  ],
+  "warnings": []
+}
